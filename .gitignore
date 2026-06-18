@@ -1,0 +1,227 @@
+# =============================================================
+# GuardianAI-MCP .gitignore
+# =============================================================
+
+# -------------------------------------------------------------
+# SECRETS & CREDENTIALS — never commit any of these
+# -------------------------------------------------------------
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+.env.test
+.env.*.local
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+keystore.jks
+google-services.json
+GoogleService-Info.plist
+
+# -------------------------------------------------------------
+# Python
+# -------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+test-results.xml
+*.cover
+*.py,cover
+
+# Type checkers
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# SQLite local dev databases
+*.db
+*.sqlite
+*.sqlite3
+backend/test.db
+backend/dev.db
+ai/test.db
+
+# Alembic
+# (keep migrations/ tracked — only ignore local runtime artifacts)
+
+# Jupyter
+.ipynb_checkpoints
+*.ipynb
+
+# -------------------------------------------------------------
+# Android / Kotlin / Gradle
+# -------------------------------------------------------------
+.gradle/
+android/build/
+android/app/build/
+*.apk
+*.aab
+*.ap_
+local.properties
+android/.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+*.orig
+*.rej
+
+# Signing
+android/app/keystore.jks
+android/app/*.jks
+android/app/*.p12
+
+# NDK
+obj/
+
+# -------------------------------------------------------------
+# Docker / Compose
+# -------------------------------------------------------------
+# Persistent data volumes (created by docker-compose)
+infra/docker/postgres_data/
+infra/docker/redis_data/
+infra/docker/prometheus_data/
+infra/docker/grafana_data/
+infra/docker/loki_data/
+infra/docker/promtail_data/
+
+# Local override compose files
+docker-compose.override.yml
+docker-compose.local.yml
+
+# -------------------------------------------------------------
+# Kubernetes
+# -------------------------------------------------------------
+# Only ignore generated/rendered manifests, not source
+infra/k8s/rendered/
+kubeconfig
+*.kubeconfig
+
+# -------------------------------------------------------------
+# Terraform
+# -------------------------------------------------------------
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+*.tfvars
+*.tfvars.json
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# -------------------------------------------------------------
+# Node.js (if any tooling present)
+# -------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+.pnpm-store/
+
+# -------------------------------------------------------------
+# IDE & editors
+# -------------------------------------------------------------
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+nbproject/
+
+# -------------------------------------------------------------
+# OS artefacts
+# -------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# -------------------------------------------------------------
+# Logs & runtime
+# -------------------------------------------------------------
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# -------------------------------------------------------------
+# Build artefacts
+# -------------------------------------------------------------
+backend/__verify_imports.py
+backend/__verify_routes.py
+backend/run_local.ps1
+audit_raw.txt
+dist/
+out/
+target/
+
+# -------------------------------------------------------------
+# Security scan outputs (local only — CI uploads as artifacts)
+# -------------------------------------------------------------
+bandit-report.json
+safety-report.json
+trivy-report.json
+gitleaks-report.json
